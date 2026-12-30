@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Share2SocialWP">
+  <defs>
+    <linearGradient id="s2swpBg128" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s2swpAccent128" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#s2swpBg128)"/>
+  <path d="M84 38 L42 64 L84 90" fill="none" stroke="url(#s2swpAccent128)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86" cy="37" r="14" fill="#38BDF8"/>
+  <circle cx="40" cy="64" r="15" fill="#FFFFFF"/>
+  <circle cx="86" cy="91" r="14" fill="#818CF8"/>
+  <circle cx="40" cy="64" r="6" fill="#0F172A"/>
+</svg>

@@ -1,0 +1,852 @@
+/**
+ * Share2SocialWP — Ultra-Lightweight Frontend Stylesheet
+ * 16 Modern Templates, 4 Sizes, 4 Alignments, Auto/Manual Dark Mode,
+ * Floating Sidebar, FAB, Fly-In, Exit Popup & Mobile Web Share Bar.
+ * Zero external dependencies. Core Web Vitals optimized.
+ */
+
+:root {
+	--s2swp-surface: #ffffff;
+	--s2swp-surface-alt: #f1f5f9;
+	--s2swp-border: rgba(15, 23, 42, 0.12);
+	--s2swp-text: #0f172a;
+	--s2swp-muted: #64748b;
+	--s2swp-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+	--s2swp-radius: 8px;
+	--s2swp-gap: 8px;
+	--s2swp-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Mode: Manual override */
+[data-theme="dark"] {
+	--s2swp-surface: #0f172a;
+	--s2swp-surface-alt: #1e293b;
+	--s2swp-border: rgba(248, 250, 252, 0.14);
+	--s2swp-text: #f8fafc;
+	--s2swp-muted: #94a3b8;
+	--s2swp-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Dark Mode: Automatic system preference */
+@media (prefers-color-scheme: dark) {
+	[data-theme="auto"] {
+		--s2swp-surface: #0f172a;
+		--s2swp-surface-alt: #1e293b;
+		--s2swp-border: rgba(248, 250, 252, 0.14);
+		--s2swp-text: #f8fafc;
+		--s2swp-muted: #94a3b8;
+		--s2swp-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+	}
+}
+
+/* ==========================================================================
+   Base Container & Layout
+   ========================================================================== */
+.s2swp-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s2swp-gap);
+	margin: 1.25rem 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+	line-height: 1;
+	box-sizing: border-box;
+}
+
+.s2swp-bar *,
+.s2swp-bar *::before,
+.s2swp-bar *::after {
+	box-sizing: border-box;
+}
+
+.s2swp-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s2swp-gap);
+	flex: 1 1 auto;
+}
+
+.s2swp-align-left,
+.s2swp-align-left .s2swp-list { justify-content: flex-start; }
+
+.s2swp-align-center,
+.s2swp-align-center .s2swp-list { justify-content: center; }
+
+.s2swp-align-right,
+.s2swp-align-right .s2swp-list { justify-content: flex-end; }
+
+.s2swp-align-stretch .s2swp-list { width: 100%; }
+.s2swp-align-stretch .s2swp-btn { flex: 1 1 0; justify-content: center; }
+
+.s2swp-vertical,
+.s2swp-vertical .s2swp-list {
+	flex-direction: column;
+	margin: 0;
+}
+
+/* Total Share Counter */
+.s2swp-total {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 0 12px 0 4px;
+	margin-right: 4px;
+	border-right: 1px solid var(--s2swp-border);
+	color: var(--s2swp-text);
+	min-width: 52px;
+}
+
+.s2swp-vertical .s2swp-total {
+	border-right: 0;
+	border-bottom: 1px solid var(--s2swp-border);
+	padding: 4px 0 8px;
+	margin: 0 0 4px;
+}
+
+.s2swp-total-num {
+	font-size: 1.15em;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.s2swp-total-label {
+	font-size: 0.65em;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--s2swp-muted);
+	margin-top: 2px;
+}
+
+/* ==========================================================================
+   Base Button & Sizes (S, M, L, XL)
+   ========================================================================== */
+.s2swp-btn {
+	--s2swp-btn-bg: var(--s2swp-global-bg, var(--s2swp-brand, #334155));
+	--s2swp-btn-fg: var(--s2swp-global-fg, #ffffff);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	text-decoration: none !important;
+	border: 1px solid transparent;
+	border-radius: var(--s2swp-radius);
+	background: var(--s2swp-btn-bg);
+	color: var(--s2swp-btn-fg) !important;
+	cursor: pointer;
+	font-weight: 600;
+	white-space: nowrap;
+	transition: transform var(--s2swp-transition), box-shadow var(--s2swp-transition), background-color var(--s2swp-transition), opacity var(--s2swp-transition), border-color var(--s2swp-transition);
+	position: relative;
+	user-select: none;
+}
+
+.s2swp-btn:hover {
+	transform: translateY(-2px);
+	opacity: 0.94;
+}
+
+.s2swp-btn:active {
+	transform: translateY(0);
+}
+
+.s2swp-btn:focus-visible {
+	outline: 2px solid var(--s2swp-brand, #0ea5e9);
+	outline-offset: 2px;
+}
+
+.s2swp-btn-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.s2swp-icon {
+	width: 1.15em;
+	height: 1.15em;
+	display: block;
+}
+
+.s2swp-btn-count {
+	font-size: 0.8em;
+	font-weight: 700;
+	padding: 0.18em 0.45em;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.s2swp-btn-more {
+	--s2swp-brand: #475569;
+}
+
+.s2swp-inline-more {
+	display: contents;
+}
+
+.s2swp-inline-more[hidden] {
+	display: none !important;
+}
+
+/* Sizes */
+.s2swp-size-sm .s2swp-btn { font-size: 12px; padding: 7px 11px; min-height: 32px; }
+.s2swp-size-md .s2swp-btn { font-size: 14px; padding: 9px 14px; min-height: 38px; }
+.s2swp-size-lg .s2swp-btn { font-size: 15px; padding: 11px 18px; min-height: 44px; }
+.s2swp-size-xl .s2swp-btn { font-size: 17px; padding: 13px 22px; min-height: 50px; }
+
+.s2swp-icons-only.s2swp-size-sm .s2swp-btn { padding: 7px; min-width: 32px; }
+.s2swp-icons-only.s2swp-size-md .s2swp-btn { padding: 9px; min-width: 38px; }
+.s2swp-icons-only.s2swp-size-lg .s2swp-btn { padding: 11px; min-width: 44px; }
+.s2swp-icons-only.s2swp-size-xl .s2swp-btn { padding: 13px; min-width: 50px; }
+
+/* ==========================================================================
+   16 Modern CSS Templates
+   ========================================================================== */
+
+/* 1. Flat (default) */
+.s2swp-tpl-flat .s2swp-btn { box-shadow: none; }
+
+/* 2. Metro (sharp zero-radius tiles) */
+.s2swp-tpl-metro .s2swp-btn { border-radius: 0; }
+
+/* 3. Outline */
+.s2swp-tpl-outline .s2swp-btn {
+	background: transparent;
+	border-color: var(--s2swp-btn-bg);
+	color: var(--s2swp-btn-bg) !important;
+}
+.s2swp-tpl-outline .s2swp-btn:hover {
+	background: var(--s2swp-btn-bg);
+	color: #ffffff !important;
+}
+.s2swp-tpl-outline .s2swp-btn-count { background: var(--s2swp-surface-alt); }
+
+/* 4. Pill */
+.s2swp-tpl-pill .s2swp-btn { border-radius: 999px; }
+
+/* 5. Minimal */
+.s2swp-tpl-minimal .s2swp-btn {
+	background: transparent;
+	color: var(--s2swp-text) !important;
+	border-color: transparent;
+}
+.s2swp-tpl-minimal .s2swp-btn:hover {
+	background: var(--s2swp-surface-alt);
+	color: var(--s2swp-brand) !important;
+}
+
+/* 6. Gradient */
+.s2swp-tpl-gradient .s2swp-btn {
+	background: linear-gradient(135deg, var(--s2swp-btn-bg), color-mix(in srgb, var(--s2swp-btn-bg) 72%, #000000));
+	box-shadow: 0 4px 12px color-mix(in srgb, var(--s2swp-btn-bg) 35%, transparent);
+}
+
+/* 7. 3D Push */
+.s2swp-tpl-3d .s2swp-btn {
+	box-shadow: 0 4px 0 color-mix(in srgb, var(--s2swp-btn-bg) 65%, #000000);
+}
+.s2swp-tpl-3d .s2swp-btn:hover { transform: translateY(-1px); }
+.s2swp-tpl-3d .s2swp-btn:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 color-mix(in srgb, var(--s2swp-btn-bg) 65%, #000000);
+}
+
+/* 8. Glassmorphism */
+.s2swp-tpl-glass .s2swp-btn {
+	background: color-mix(in srgb, var(--s2swp-btn-bg) 16%, var(--s2swp-surface));
+	color: var(--s2swp-btn-bg) !important;
+	border: 1px solid color-mix(in srgb, var(--s2swp-btn-bg) 32%, transparent);
+	backdrop-filter: blur(8px);
+}
+.s2swp-tpl-glass .s2swp-btn:hover {
+	background: var(--s2swp-btn-bg);
+	color: #ffffff !important;
+}
+
+/* 9. Rounded */
+.s2swp-tpl-rounded .s2swp-btn { border-radius: 14px; }
+
+/* 10. Circle (icon-forward) */
+.s2swp-tpl-circle .s2swp-btn {
+	border-radius: 50%;
+	aspect-ratio: 1 / 1;
+	padding: 0;
+	width: 2.75em;
+	height: 2.75em;
+}
+.s2swp-tpl-circle .s2swp-btn-label { display: none; }
+
+/* 11. Square */
+.s2swp-tpl-square .s2swp-btn {
+	border-radius: 4px;
+	aspect-ratio: 1 / 1;
+	padding: 0;
+	width: 2.75em;
+	height: 2.75em;
+}
+.s2swp-tpl-square .s2swp-btn-label { display: none; }
+
+/* 12. Soft Shadow / Elevated */
+.s2swp-tpl-shadow .s2swp-btn {
+	background: var(--s2swp-surface);
+	color: var(--s2swp-brand) !important;
+	border: 1px solid var(--s2swp-border);
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+.s2swp-tpl-shadow .s2swp-btn:hover {
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+/* 13. Underline Accent */
+.s2swp-tpl-underline .s2swp-btn {
+	background: transparent;
+	color: var(--s2swp-text) !important;
+	border-radius: 0;
+	border-bottom: 2px solid var(--s2swp-brand);
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+/* 14. Soft Pastel */
+.s2swp-tpl-soft .s2swp-btn {
+	background: color-mix(in srgb, var(--s2swp-btn-bg) 14%, transparent);
+	color: var(--s2swp-btn-bg) !important;
+}
+.s2swp-tpl-soft .s2swp-btn:hover {
+	background: color-mix(in srgb, var(--s2swp-btn-bg) 24%, transparent);
+}
+
+/* 15. Neon Glow */
+.s2swp-tpl-neon .s2swp-btn {
+	background: #0f172a;
+	color: var(--s2swp-brand) !important;
+	border: 1px solid var(--s2swp-brand);
+	box-shadow: 0 0 12px color-mix(in srgb, var(--s2swp-brand) 45%, transparent);
+}
+.s2swp-tpl-neon .s2swp-btn:hover {
+	background: var(--s2swp-brand);
+	color: #ffffff !important;
+}
+
+/* 16. Monochrome */
+.s2swp-tpl-monochrome .s2swp-btn {
+	background: var(--s2swp-text);
+	color: var(--s2swp-surface) !important;
+}
+.s2swp-tpl-monochrome .s2swp-btn:hover {
+	background: var(--s2swp-brand);
+	color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Floating Sidebar, Circular FAB, Fly-In & Modals
+   ========================================================================== */
+.s2swp-floating-sidebar {
+	position: fixed;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 9990;
+	transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.s2swp-floating-sidebar.s2swp-side-left { left: 12px; }
+.s2swp-floating-sidebar.s2swp-side-right { right: 12px; }
+.s2swp-floating-sidebar.s2swp-is-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.s2swp-fab {
+	position: fixed;
+	right: 20px;
+	bottom: 24px;
+	z-index: 9992;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.s2swp-fab-trigger {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	border: 0;
+	background: #0f172a;
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	box-shadow: var(--s2swp-shadow);
+	transition: transform var(--s2swp-transition);
+}
+.s2swp-fab-trigger:hover { transform: scale(1.06); }
+
+.s2swp-flyin {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 9993;
+	max-width: 320px;
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text);
+	border: 1px solid var(--s2swp-border);
+	border-radius: 14px;
+	padding: 16px 18px;
+	box-shadow: var(--s2swp-shadow);
+}
+
+.s2swp-flyin-title {
+	margin: 0 24px 10px 0;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.s2swp-flyin-close {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	background: transparent;
+	border: 0;
+	color: var(--s2swp-muted);
+	font-size: 20px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+/* Modal (More Networks & Exit Intent Popup) */
+.s2swp-modal[hidden] { display: none !important; }
+.s2swp-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.s2swp-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.55);
+	backdrop-filter: blur(3px);
+}
+
+.s2swp-modal-dialog {
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	max-height: 82vh;
+	overflow-y: auto;
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text);
+	border: 1px solid var(--s2swp-border);
+	border-radius: 16px;
+	padding: 22px;
+	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.s2swp-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.s2swp-modal-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.s2swp-modal-close {
+	background: transparent;
+	border: 0;
+	font-size: 24px;
+	line-height: 1;
+	color: var(--s2swp-muted);
+	cursor: pointer;
+}
+
+.s2swp-modal-grid {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+	gap: 8px;
+	margin: 0;
+}
+
+.s2swp-exit-desc {
+	margin: 6px 0 16px;
+	color: var(--s2swp-muted);
+	font-size: 14px;
+}
+
+/* ==========================================================================
+   Mobile Fixed Bottom Bar (with Web Share API + WhatsApp CTA)
+   ========================================================================== */
+.s2swp-mobile-bar {
+	display: none;
+}
+
+@media (max-width: 768px) {
+	.s2swp-hide-mobile { display: none !important; }
+
+	.s2swp-mobile-bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 9995;
+		padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+		background: var(--s2swp-surface);
+		border-top: 1px solid var(--s2swp-border);
+		box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+	}
+
+	.s2swp-mobile-cta,
+	.s2swp-mobile-native {
+		flex: 1 1 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		min-height: 40px;
+		padding: 8px 12px;
+		border-radius: 10px;
+		border: 0;
+		font-size: 13px;
+		font-weight: 700;
+		text-decoration: none !important;
+		cursor: pointer;
+	}
+
+	.s2swp-mobile-cta {
+		background: #25D366;
+		color: #ffffff !important;
+	}
+
+	.s2swp-mobile-native {
+		background: #0ea5e9;
+		color: #ffffff;
+	}
+
+	.s2swp-mobile-bar .s2swp-btn {
+		padding: 9px;
+		min-width: 40px;
+		min-height: 40px;
+		border-radius: 10px;
+	}
+}
+
+/* ==========================================================================
+   Toast Notification (Copy Link & After Share feedback)
+   ========================================================================== */
+.s2swp-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 28px;
+	transform: translateX(-50%) translateY(16px);
+	background: #0f172a;
+	color: #ffffff;
+	padding: 10px 18px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 100000;
+	transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.s2swp-toast.s2swp-toast-show {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+.s2swp-woo-wrap {
+	margin: 14px 0;
+}
+
+/* ==========================================================================
+   Phase 4: Highlight to Share, Click to Tweet, Followers, Image Hover, Leads
+   ========================================================================== */
+
+/* Highlight to Share floating micro-toolbar */
+.s2swp-highlight-bar[hidden] { display: none !important; }
+.s2swp-highlight-bar {
+	position: absolute;
+	z-index: 99998;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px 7px;
+	background: #0f172a;
+	color: #ffffff;
+	border-radius: 999px;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+	transform: translate(-50%, -100%);
+}
+
+.s2swp-hl-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #ffffff;
+	cursor: pointer;
+	transition: background 140ms ease;
+}
+.s2swp-hl-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* Click to Tweet / Share Quote boxes */
+.s2swp-quote {
+	margin: 1.5rem 0;
+	padding: 20px 24px;
+	border-radius: 14px;
+	border: 1px solid var(--s2swp-border);
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text);
+}
+
+.s2swp-quote-modern {
+	border-left: 4px solid #0ea5e9;
+	box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.s2swp-quote-minimal {
+	background: transparent;
+	border: 0;
+	border-left: 3px solid var(--s2swp-text);
+	border-radius: 0;
+	padding: 12px 20px;
+}
+
+.s2swp-quote-dark {
+	background: #0f172a;
+	color: #f8fafc;
+	border-color: #1e293b;
+}
+
+.s2swp-quote-accent {
+	background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+	border-color: #c7d2fe;
+	color: #0f172a;
+}
+
+.s2swp-quote-text {
+	margin: 0 0 14px;
+	padding: 0;
+	border: 0;
+	font-size: 1.12rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.s2swp-quote-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.s2swp-quote-cta,
+.s2swp-quote-wa {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none !important;
+	background: #0f172a;
+	color: #ffffff !important;
+	transition: opacity 150ms ease, transform 150ms ease;
+}
+.s2swp-quote-dark .s2swp-quote-cta { background: #38bdf8; color: #0f172a !important; }
+.s2swp-quote-wa { background: #25D366; padding: 7px 10px; }
+.s2swp-quote-cta:hover,
+.s2swp-quote-wa:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Social Followers Counter Grid */
+.s2swp-followers {
+	display: grid;
+	grid-template-columns: repeat(var(--s2swp-f-cols, 3), minmax(0, 1fr));
+	gap: 10px;
+	margin: 1.25rem 0;
+}
+
+@media (max-width: 640px) {
+	.s2swp-followers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.s2swp-follower-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid var(--s2swp-border);
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text) !important;
+	text-decoration: none !important;
+	transition: transform var(--s2swp-transition), box-shadow var(--s2swp-transition);
+}
+.s2swp-follower-item:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.s2swp-followers-pill .s2swp-follower-item { border-radius: 999px; }
+
+.s2swp-follower-icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background: var(--s2swp-brand, #334155);
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.s2swp-follower-meta {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+.s2swp-follower-num { font-size: 16px; font-weight: 800; }
+.s2swp-follower-label { font-size: 11px; color: var(--s2swp-muted); }
+
+/* Share on Image Hover Overlay */
+.s2swp-img-wrap {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+}
+
+.s2swp-img-overlay {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	display: inline-flex;
+	gap: 6px;
+	opacity: 0;
+	transition: opacity 160ms ease;
+	z-index: 5;
+}
+
+.s2swp-img-wrap:hover .s2swp-img-overlay,
+.s2swp-img-wrap:focus-within .s2swp-img-overlay {
+	opacity: 1;
+}
+
+.s2swp-img-pin,
+.s2swp-img-share {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 11px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #ffffff !important;
+	text-decoration: none !important;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.s2swp-img-pin { background: #E60023; }
+.s2swp-img-share { background: #0f172a; }
+
+/* After Share Actions & Lead Capture Form */
+.s2swp-after-message {
+	margin: 10px 0 14px;
+	font-size: 14px;
+	color: var(--s2swp-muted);
+}
+
+.s2swp-coupon-box {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 2px dashed var(--s2swp-border);
+	border-radius: 12px;
+	background: var(--s2swp-surface-alt);
+}
+
+.s2swp-coupon-code {
+	font-size: 18px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+}
+
+.s2swp-coupon-copy,
+.s2swp-lead-submit {
+	padding: 9px 16px;
+	border: 0;
+	border-radius: 10px;
+	background: #2563eb;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.s2swp-subscribe-box {
+	margin: 1.5rem 0;
+	padding: 20px;
+	border-radius: 14px;
+	border: 1px solid var(--s2swp-border);
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text);
+}
+
+.s2swp-subscribe-title {
+	margin: 0 0 12px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.s2swp-lead-form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.s2swp-lead-input {
+	padding: 10px 12px;
+	border: 1px solid var(--s2swp-border);
+	border-radius: 9px;
+	font-size: 14px;
+	background: var(--s2swp-surface);
+	color: var(--s2swp-text);
+}
+
+.s2swp-lead-status {
+	margin: 4px 0 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.s2swp-btn,
+	.s2swp-floating-sidebar,
+	.s2swp-toast {
+		transition: none !important;
+	}
+}

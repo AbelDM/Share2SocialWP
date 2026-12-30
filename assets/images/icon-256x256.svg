@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Share2SocialWP">
+  <defs>
+    <linearGradient id="s2swpBg256" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s2swpAccent256" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#s2swpBg256)"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="3"/>
+  <path d="M168 76 L84 128 L168 180" fill="none" stroke="url(#s2swpAccent256)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="74" r="26" fill="#38BDF8"/>
+  <circle cx="172" cy="74" r="10" fill="#E0F2FE"/>
+  <circle cx="80" cy="128" r="28" fill="#FFFFFF"/>
+  <circle cx="80" cy="128" r="11" fill="#0F172A"/>
+  <circle cx="172" cy="182" r="26" fill="#818CF8"/>
+  <circle cx="172" cy="182" r="10" fill="#EEF2FF"/>
+</svg>
