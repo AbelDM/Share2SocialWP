@@ -843,6 +843,61 @@
 	font-weight: 600;
 }
 
+/* ==========================================================================
+   Isolated Article-Only Print & PDF Export (@media print)
+   ========================================================================== */
+.s2swp-print-root {
+	display: none;
+}
+
+@media print {
+	@page {
+		margin: 16mm 14mm;
+	}
+
+	body.s2swp-printing-mode > *:not(#s2swp-print-root) {
+		display: none !important;
+	}
+
+	body.s2swp-printing-mode > #s2swp-print-root {
+		display: block !important;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+		color: #0f172a !important;
+		background: #ffffff !important;
+		line-height: 1.65;
+		font-size: 11.5pt;
+		max-width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	#s2swp-print-root .s2swp-print-title {
+		font-size: 20pt;
+		line-height: 1.25;
+		margin: 0 0 12pt;
+		padding-bottom: 8pt;
+		border-bottom: 1px solid #cbd5e1;
+		color: #0f172a !important;
+	}
+
+	#s2swp-print-root img,
+	#s2swp-print-root figure,
+	#s2swp-print-root svg {
+		max-width: 100% !important;
+		height: auto !important;
+		page-break-inside: avoid;
+	}
+
+	#s2swp-print-root .s2swp-print-footer {
+		margin-top: 20pt;
+		padding-top: 8pt;
+		border-top: 1px solid #cbd5e1;
+		font-size: 9pt;
+		color: #475569 !important;
+		word-break: break-all;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.s2swp-btn,
 	.s2swp-floating-sidebar,

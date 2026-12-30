@@ -74,7 +74,7 @@ final class ShareButtons {
 	public function register( Loader $loader ): void {
 		$loader->add_filter( 'the_content', array( $this, 'inject_into_content' ), 20 );
 		$loader->add_filter( 'the_excerpt', array( $this, 'inject_into_excerpt' ), 20 );
-		$loader->add_action( 'wp_footer', array( $this, 'render_more_modal' ), 30 );
+		$loader->add_action( 'wp_footer', array( $this, 'render_more_modal' ), 14 );
 	}
 
 	/**

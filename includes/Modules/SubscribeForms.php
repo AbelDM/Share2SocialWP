@@ -37,7 +37,7 @@ final class SubscribeForms {
 	public function register( Loader $loader ): void {
 		add_shortcode( 's2swp_subscribe', array( $this, 'shortcode_callback' ) );
 
-		$loader->add_action( 'wp_footer', array( $this, 'render_after_share_modal' ), 32 );
+		$loader->add_action( 'wp_footer', array( $this, 'render_after_share_modal' ), 15 );
 		$loader->add_action( 'wp_ajax_s2swp_subscribe', array( $this, 'ajax_subscribe' ) );
 		$loader->add_action( 'wp_ajax_nopriv_s2swp_subscribe', array( $this, 'ajax_subscribe' ) );
 	}

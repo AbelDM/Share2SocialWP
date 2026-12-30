@@ -33,7 +33,7 @@ final class FloatingBar {
 	 * @return void
 	 */
 	public function register( Loader $loader ): void {
-		$loader->add_action( 'wp_footer', array( $this, 'render_floating_positions' ), 20 );
+		$loader->add_action( 'wp_footer', array( $this, 'render_floating_positions' ), 10 );
 	}
 
 	/**

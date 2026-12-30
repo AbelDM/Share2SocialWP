@@ -30,7 +30,7 @@ final class MobileBar {
 	 * @return void
 	 */
 	public function register( Loader $loader ): void {
-		$loader->add_action( 'wp_footer', array( $this, 'render_mobile_bar' ), 25 );
+		$loader->add_action( 'wp_footer', array( $this, 'render_mobile_bar' ), 12 );
 	}
 
 	/**

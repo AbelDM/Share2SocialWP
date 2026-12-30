@@ -51,7 +51,27 @@ final class Assets {
 	public function register( Loader $loader ): void {
 		$loader->add_action( 'wp_enqueue_scripts', array( $this, 'register_frontend_assets' ), 5 );
 		$loader->add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_frontend_assets' ), 20 );
+		$loader->add_action( 'wp_footer', array( $this, 'ensure_footer_assets' ), 18 );
 		$loader->add_filter( 'script_loader_tag', array( $this, 'add_defer_attribute' ), 10, 2 );
+	}
+
+	/**
+	 * Safety net before wp_print_footer_scripts (priority 20) to guarantee
+	 * late-requested styles and interactive scripts are always printed.
+	 *
+	 * @return void
+	 */
+	public function ensure_footer_assets(): void {
+		if ( is_admin() ) {
+			return;
+		}
+		if ( self::$needs_css && wp_style_is( 's2swp-frontend', 'registered' ) && ! wp_style_is( 's2swp-frontend', 'enqueued' ) ) {
+			wp_enqueue_style( 's2swp-frontend' );
+		}
+		if ( self::$needs_js && wp_script_is( 's2swp-frontend', 'registered' ) && ! wp_script_is( 's2swp-frontend', 'enqueued' ) ) {
+			self::localize_frontend_script();
+			wp_enqueue_script( 's2swp-frontend' );
+		}
 	}
 
 	/**
@@ -140,10 +160,7 @@ final class Assets {
 				S2SWP_PLUGIN_URL . 'public/js/share2socialwp.js',
 				array(),
 				S2SWP_VERSION,
-				array(
-					'in_footer' => true,
-					'strategy'  => 'defer',
-				)
+				true
 			);
 		}
 	}

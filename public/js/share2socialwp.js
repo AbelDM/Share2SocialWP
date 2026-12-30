@@ -41,7 +41,7 @@
 	};
 
 	/**
-	 * Copy text to clipboard with legacy fallback.
+	 * Copy text to clipboard with hardened fallback (works on HTTP, iOS & desktop).
 	 * @param {string} text
 	 * @returns {Promise<boolean>}
 	 */
@@ -56,10 +56,14 @@
 		}
 		const area = document.createElement('textarea');
 		area.value = text;
-		area.style.position = 'fixed';
-		area.style.opacity = '0';
+		area.setAttribute('readonly', '');
+		area.style.cssText = 'position:fixed;top:0;left:-9999px;width:2em;height:2em;opacity:0;';
 		document.body.appendChild(area);
+		area.focus();
 		area.select();
+		try {
+			area.setSelectionRange(0, text.length);
+		} catch (_) {}
 		let ok = false;
 		try {
 			ok = document.execCommand('copy');
@@ -153,7 +157,8 @@
 
 	/**
 	 * Print or Export to PDF ONLY the article/content zone (never full site chrome).
-	 * Uses a clean isolated hidden iframe with editorial print styles and zero external libraries.
+	 * Uses synchronous @media print DOM isolation to preserve browser user-gesture,
+	 * avoid CSP/iframe blocks, and render crisp vector PDFs on desktop & mobile.
 	 * @param {'print'|'pdf'} mode
 	 * @param {HTMLElement|null} triggerBar
 	 */
@@ -166,6 +171,7 @@
 			'.post-content',
 			'.single-content',
 			'.elementor-widget-theme-post-content',
+			'.wp-block-post-content',
 			'main article',
 			'article',
 			'main',
@@ -223,95 +229,58 @@
 		];
 		clone.querySelectorAll(stripSelectors.join(',')).forEach((el) => el.remove());
 
-		// Avoid duplicating H1 if sourceNode already includes it.
+		const prevRoot = document.getElementById('s2swp-print-root');
+		if (prevRoot) prevRoot.remove();
+
+		const printRoot = document.createElement('div');
+		printRoot.id = 's2swp-print-root';
+		printRoot.className = 's2swp-print-root';
+
 		const hasTitleInside = Boolean(clone.querySelector('h1'));
 		const titleMarkup = hasTitleInside ? '' : `<h1 class="s2swp-print-title">${escHtml(articleTitle)}</h1>`;
-
-		const iframe = document.createElement('iframe');
-		iframe.setAttribute('aria-hidden', 'true');
-		iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
-		document.body.appendChild(iframe);
-
-		const doc = iframe.contentDocument || iframe.contentWindow.document;
 		const siteName = cfg.siteName || window.location.hostname;
 		const sourceLabel = cfg.i18n?.sourceLabel || 'Fuente:';
 
-		doc.open();
-		doc.write(`<!doctype html>
-<html lang="${escHtml(document.documentElement.lang || 'es')}">
-<head>
-<meta charset="utf-8" />
-<title>${escHtml(articleTitle)}</title>
-<style>
-	@page { margin: 18mm 16mm; }
-	body {
-		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
-		color: #0f172a;
-		background: #ffffff;
-		line-height: 1.65;
-		font-size: 12pt;
-		max-width: 740px;
-		margin: 0 auto;
-	}
-	.s2swp-print-title {
-		font-size: 22pt;
-		line-height: 1.25;
-		margin: 0 0 14pt;
-		padding-bottom: 10pt;
-		border-bottom: 1px solid #e2e8f0;
-	}
-	h2, h3, h4 { margin: 16pt 0 8pt; page-break-after: avoid; }
-	p { margin: 0 0 10pt; }
-	img, figure, svg { max-width: 100% !important; height: auto !important; page-break-inside: avoid; }
-	blockquote { border-left: 3px solid #cbd5e1; margin: 12pt 0; padding: 4pt 12pt; color: #334155; }
-	table { width: 100%; border-collapse: collapse; margin: 12pt 0; font-size: 10.5pt; }
-	th, td { border: 1px solid #cbd5e1; padding: 6pt 8pt; text-align: left; }
-	a { color: #0f172a; text-decoration: underline; }
-	.s2swp-print-footer {
-		margin-top: 22pt;
-		padding-top: 10pt;
-		border-top: 1px solid #e2e8f0;
-		font-size: 9pt;
-		color: #64748b;
-		word-break: break-all;
-	}
-</style>
-</head>
-<body>
-	${titleMarkup}
-	<div class="s2swp-print-body">${clone.innerHTML}</div>
-	<div class="s2swp-print-footer"><strong>${escHtml(siteName)}</strong> — ${escHtml(sourceLabel)} ${escHtml(articleUrl)}</div>
-</body>
-</html>`);
-		doc.close();
+		printRoot.innerHTML =
+			`${titleMarkup}<div class="s2swp-print-body">${clone.innerHTML}</div>` +
+			`<div class="s2swp-print-footer"><strong>${escHtml(siteName)}</strong> — ${escHtml(sourceLabel)} ${escHtml(articleUrl)}</div>`;
 
+		const originalDocTitle = document.title;
 		if (mode === 'pdf') {
+			document.title = articleTitle;
 			showToast(cfg.i18n?.pdfHint || 'Selecciona "Guardar como PDF" en la ventana de impresión');
 		}
 
-		const runPrint = () => {
-			try {
-				iframe.contentWindow.focus();
-				iframe.contentWindow.print();
-			} catch (_) {
-				window.print();
-			} finally {
-				setTimeout(() => {
-					if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-				}, 1500);
-			}
+		document.body.appendChild(printRoot);
+		document.body.classList.add('s2swp-printing-mode');
+
+		let cleaned = false;
+		const cleanup = () => {
+			if (cleaned) return;
+			cleaned = true;
+			document.body.classList.remove('s2swp-printing-mode');
+			if (printRoot.parentNode) printRoot.parentNode.removeChild(printRoot);
+			document.title = originalDocTitle;
 		};
 
-		// Wait briefly for cloned images in iframe to decode before printing.
-		setTimeout(runPrint, 280);
+		window.addEventListener('afterprint', cleanup, { once: true });
+
+		// Trigger synchronously inside user click gesture so browsers never block it.
+		window.print();
+
+		// Fallback cleanup in case afterprint does not fire on some mobile browsers.
+		setTimeout(cleanup, 3000);
 	};
 
 	/**
-	 * Delegated click handler for all share buttons, Copy Link, Print, More & Web Share API.
+	 * Delegated click handler for all share buttons, Copy Link, Print, PDF, More & Web Share API.
 	 */
 	document.addEventListener('click', async (event) => {
+		const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+		if (!target) return;
+
 		// 1. Close modal triggers.
-		const closeBtn = event.target.closest('[data-s2swp-close]');
+		const closeBtn = target.closest('[data-s2swp-close]');
 		if (closeBtn) {
 			const modal = closeBtn.closest('.s2swp-modal');
 			if (modal) modal.hidden = true;
@@ -319,7 +288,7 @@
 		}
 
 		// 2. Dismiss Fly-in.
-		const dismissFlyin = event.target.closest('[data-s2swp-dismiss="flyin"]');
+		const dismissFlyin = target.closest('[data-s2swp-dismiss="flyin"]');
 		if (dismissFlyin) {
 			const flyin = dismissFlyin.closest('.s2swp-flyin');
 			if (flyin) {
@@ -330,7 +299,7 @@
 		}
 
 		// 3. FAB toggle.
-		const fabTrigger = event.target.closest('.s2swp-fab-trigger');
+		const fabTrigger = target.closest('.s2swp-fab-trigger');
 		if (fabTrigger) {
 			const fab = fabTrigger.closest('.s2swp-fab');
 			const panel = fab && fab.querySelector('.s2swp-fab-panel');
@@ -343,7 +312,7 @@
 		}
 
 		// 4. More Networks trigger (modal or inline).
-		const moreBtn = event.target.closest('[data-s2swp-more]');
+		const moreBtn = target.closest('[data-s2swp-more]');
 		if (moreBtn) {
 			event.preventDefault();
 			const mode = moreBtn.dataset.s2swpMore;
@@ -362,7 +331,7 @@
 		}
 
 		// 5. Mobile Native Web Share API (navigator.share).
-		const webShareBtn = event.target.closest('[data-s2swp-webshare]');
+		const webShareBtn = target.closest('[data-s2swp-webshare]');
 		if (webShareBtn) {
 			event.preventDefault();
 			const bar = webShareBtn.closest('[data-position]');
@@ -396,7 +365,7 @@
 		}
 
 		// 6. Standard & Action Share Buttons.
-		const btn = event.target.closest('[data-s2swp-network]');
+		const btn = target.closest('[data-s2swp-network]');
 		if (!btn) return;
 
 		const network = btn.dataset.s2swpNetwork;
@@ -407,9 +376,10 @@
 
 		if (network === 'copy') {
 			event.preventDefault();
-			const ok = await copyText(btn.getAttribute('href') || url);
+			const copyTarget = url || btn.getAttribute('href') || window.location.href;
+			const ok = await copyText(copyTarget);
 			showToast(ok ? (cfg.i18n?.copied || 'Enlace copiado al portapapeles') : (cfg.i18n?.copyError || 'No se pudo copiar'));
-			trackShare({ postId, url, network, position });
+			trackShare({ postId, url: copyTarget, network, position });
 			return;
 		}
 

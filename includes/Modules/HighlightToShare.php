@@ -32,7 +32,7 @@ final class HighlightToShare {
 	 * @return void
 	 */
 	public function register( Loader $loader ): void {
-		$loader->add_action( 'wp_footer', array( $this, 'render_toolbar' ), 28 );
+		$loader->add_action( 'wp_footer', array( $this, 'render_toolbar' ), 13 );
 	}
 
 	/**
