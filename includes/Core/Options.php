@@ -82,6 +82,7 @@ final class Options {
 			// Counters (Hybrid First-Party + optional API sync).
 			'counters_enabled'      => true,
 			'show_total_counter'    => true,
+			'total_counter_label'   => 'COMPARTIR EN',
 			'show_button_counters'  => true,
 			'min_count_display'     => 0,
 			'counter_cache_ttl'     => 3600,
@@ -90,6 +91,7 @@ final class Options {
 			'recovery_old_format'   => '',
 			'api_sync_enabled'      => false,
 			'api_fb_token'          => '', // Encrypted via Security::encrypt()
+			'print_selector'        => '',
 
 			// Conversion & engagement modules.
 			'highlight_to_share'    => false,
@@ -329,6 +331,15 @@ final class Options {
 				}
 			}
 			$base['network_colors'] = $clean_colors;
+		}
+
+		if ( array_key_exists( 'total_counter_label', $input ) ) {
+			$label                       = sanitize_text_field( (string) $input['total_counter_label'] );
+			$base['total_counter_label'] = '' !== $label ? $label : 'COMPARTIR EN';
+		}
+
+		if ( array_key_exists( 'print_selector', $input ) ) {
+			$base['print_selector'] = sanitize_text_field( (string) $input['print_selector'] );
 		}
 
 		if ( array_key_exists( 'after_share_title', $input ) ) {

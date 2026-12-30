@@ -140,6 +140,173 @@
 	};
 
 	/**
+	 * Escape HTML text safely for isolated print/PDF document.
+	 * @param {string} str
+	 * @returns {string}
+	 */
+	const escHtml = (str) =>
+		String(str || '')
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;');
+
+	/**
+	 * Print or Export to PDF ONLY the article/content zone (never full site chrome).
+	 * Uses a clean isolated hidden iframe with editorial print styles and zero external libraries.
+	 * @param {'print'|'pdf'} mode
+	 * @param {HTMLElement|null} triggerBar
+	 */
+	const printArticleZone = (mode, triggerBar) => {
+		const customSel = (cfg.printSelector || '').trim();
+		const candidates = [
+			...(customSel ? [customSel] : []),
+			'article .entry-content',
+			'.entry-content',
+			'.post-content',
+			'.single-content',
+			'.elementor-widget-theme-post-content',
+			'main article',
+			'article',
+			'main',
+		];
+
+		let sourceNode = null;
+		for (const sel of candidates) {
+			try {
+				const found = document.querySelector(sel);
+				if (found && found.innerText.trim().length > 20) {
+					sourceNode = found;
+					break;
+				}
+			} catch (_) {}
+		}
+
+		if (!sourceNode && triggerBar && triggerBar.parentElement) {
+			sourceNode = triggerBar.parentElement;
+		}
+		if (!sourceNode) {
+			window.print();
+			return;
+		}
+
+		const titleEl = document.querySelector('h1.entry-title, article h1, main h1, h1');
+		const articleTitle =
+			(triggerBar && triggerBar.dataset.title) ||
+			(titleEl && titleEl.textContent.trim()) ||
+			document.title;
+		const articleUrl = (triggerBar && triggerBar.dataset.url) || window.location.href;
+
+		// Clone and strip share bars, widgets, navs, comments, forms, and scripts.
+		const clone = sourceNode.cloneNode(true);
+		const stripSelectors = [
+			'.s2swp-bar',
+			'.s2swp-floating-sidebar',
+			'.s2swp-mobile-bar',
+			'.s2swp-fab',
+			'.s2swp-flyin',
+			'.s2swp-modal',
+			'.s2swp-highlight-bar',
+			'.s2swp-subscribe-box',
+			'.s2swp-img-overlay',
+			'.s2swp-quote-footer',
+			'script',
+			'noscript',
+			'style',
+			'nav',
+			'aside',
+			'footer',
+			'#comments',
+			'.comments-area',
+			'.sharedaddy',
+			'.jp-relatedposts',
+		];
+		clone.querySelectorAll(stripSelectors.join(',')).forEach((el) => el.remove());
+
+		// Avoid duplicating H1 if sourceNode already includes it.
+		const hasTitleInside = Boolean(clone.querySelector('h1'));
+		const titleMarkup = hasTitleInside ? '' : `<h1 class="s2swp-print-title">${escHtml(articleTitle)}</h1>`;
+
+		const iframe = document.createElement('iframe');
+		iframe.setAttribute('aria-hidden', 'true');
+		iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+		document.body.appendChild(iframe);
+
+		const doc = iframe.contentDocument || iframe.contentWindow.document;
+		const siteName = cfg.siteName || window.location.hostname;
+		const sourceLabel = cfg.i18n?.sourceLabel || 'Fuente:';
+
+		doc.open();
+		doc.write(`<!doctype html>
+<html lang="${escHtml(document.documentElement.lang || 'es')}">
+<head>
+<meta charset="utf-8" />
+<title>${escHtml(articleTitle)}</title>
+<style>
+	@page { margin: 18mm 16mm; }
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+		color: #0f172a;
+		background: #ffffff;
+		line-height: 1.65;
+		font-size: 12pt;
+		max-width: 740px;
+		margin: 0 auto;
+	}
+	.s2swp-print-title {
+		font-size: 22pt;
+		line-height: 1.25;
+		margin: 0 0 14pt;
+		padding-bottom: 10pt;
+		border-bottom: 1px solid #e2e8f0;
+	}
+	h2, h3, h4 { margin: 16pt 0 8pt; page-break-after: avoid; }
+	p { margin: 0 0 10pt; }
+	img, figure, svg { max-width: 100% !important; height: auto !important; page-break-inside: avoid; }
+	blockquote { border-left: 3px solid #cbd5e1; margin: 12pt 0; padding: 4pt 12pt; color: #334155; }
+	table { width: 100%; border-collapse: collapse; margin: 12pt 0; font-size: 10.5pt; }
+	th, td { border: 1px solid #cbd5e1; padding: 6pt 8pt; text-align: left; }
+	a { color: #0f172a; text-decoration: underline; }
+	.s2swp-print-footer {
+		margin-top: 22pt;
+		padding-top: 10pt;
+		border-top: 1px solid #e2e8f0;
+		font-size: 9pt;
+		color: #64748b;
+		word-break: break-all;
+	}
+</style>
+</head>
+<body>
+	${titleMarkup}
+	<div class="s2swp-print-body">${clone.innerHTML}</div>
+	<div class="s2swp-print-footer"><strong>${escHtml(siteName)}</strong> — ${escHtml(sourceLabel)} ${escHtml(articleUrl)}</div>
+</body>
+</html>`);
+		doc.close();
+
+		if (mode === 'pdf') {
+			showToast(cfg.i18n?.pdfHint || 'Selecciona "Guardar como PDF" en la ventana de impresión');
+		}
+
+		const runPrint = () => {
+			try {
+				iframe.contentWindow.focus();
+				iframe.contentWindow.print();
+			} catch (_) {
+				window.print();
+			} finally {
+				setTimeout(() => {
+					if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+				}, 1500);
+			}
+		};
+
+		// Wait briefly for cloned images in iframe to decode before printing.
+		setTimeout(runPrint, 280);
+	};
+
+	/**
 	 * Delegated click handler for all share buttons, Copy Link, Print, More & Web Share API.
 	 */
 	document.addEventListener('click', async (event) => {
@@ -246,10 +413,10 @@
 			return;
 		}
 
-		if (network === 'print') {
+		if (network === 'print' || network === 'pdf') {
 			event.preventDefault();
 			trackShare({ postId, url, network, position });
-			window.print();
+			printArticleZone(network, bar);
 			return;
 		}
 

@@ -100,12 +100,16 @@ final class Assets {
 				'countersEnabled' => ! empty( $options['counters_enabled'] ),
 				'trackAnalytics'  => ! empty( $options['analytics_enabled'] ),
 				'onImageEnabled'  => ! empty( $options['positions']['on_image'] ),
+				'printSelector'   => (string) ( $options['print_selector'] ?? '' ),
+				'siteName'        => (string) get_bloginfo( 'name' ),
 				'i18n'            => array(
 					'copied'       => __( 'Enlace copiado al portapapeles', 'share2socialwp' ),
 					'quoteCopied'  => __( 'Cita copiada al portapapeles', 'share2socialwp' ),
 					'couponCopied' => __( 'Cupón copiado al portapapeles', 'share2socialwp' ),
 					'copyError'    => __( 'No se pudo copiar', 'share2socialwp' ),
 					'sending'      => __( 'Enviando...', 'share2socialwp' ),
+					'pdfHint'      => __( 'Selecciona "Guardar como PDF" en la ventana de impresión', 'share2socialwp' ),
+					'sourceLabel'  => __( 'Fuente:', 'share2socialwp' ),
 				),
 			)
 		);
@@ -246,6 +250,7 @@ final class Assets {
 		$interactive_triggers = array(
 			in_array( 'copy', $networks, true ),
 			in_array( 'print', $networks, true ),
+			in_array( 'pdf', $networks, true ),
 			! empty( $options['more_button_enabled'] ),
 			! empty( $options['counters_enabled'] ),
 			! empty( $options['analytics_enabled'] ),

@@ -109,7 +109,8 @@
 
 		let totalHtml = '';
 		if (s.counters_enabled && s.show_total_counter) {
-			totalHtml = `<div class="s2swp-total"><span class="s2swp-total-num">128</span><span class="s2swp-total-label">Shares</span></div>`;
+			const totalLabel = (s.total_counter_label || 'COMPARTIR EN').trim() || 'COMPARTIR EN';
+			totalHtml = `<div class="s2swp-total"><span class="s2swp-total-num">128</span><span class="s2swp-total-label">${esc(totalLabel)}</span></div>`;
 		}
 
 		const sampleCounts = [48, 32, 27, 14, 7, 5, 3];
@@ -402,7 +403,11 @@
 						<h2>Sistema Híbrido de Contadores</h2>
 						<p class="s2swp-card-desc">Conteo First-Party local en SQL + sincronización opcional vía API/WP-Cron.</p>
 						${switchRow('counters_enabled', 'Activar contadores sociales', 'Almacena clics reales en la tabla s2swp_counters.', s.counters_enabled)}
-						${switchRow('show_total_counter', 'Mostrar contador total (Total Shares)', 'Insignia de suma total junto a los botones.', s.show_total_counter)}
+						${switchRow('show_total_counter', 'Mostrar contador total', 'Insignia de suma total junto a los botones.', s.show_total_counter)}
+						<div class="s2swp-field">
+							<div><label>Texto del contador total</label><small>Por defecto: COMPARTIR EN (actualiza el Live Preview).</small></div>
+							<input type="text" class="s2swp-input" style="max-width:200px;" data-bind="total_counter_label" value="${esc(s.total_counter_label || 'COMPARTIR EN')}" placeholder="COMPARTIR EN" />
+						</div>
 						${switchRow('show_button_counters', 'Mostrar contador individual por botón', 'Número de compartidos dentro de cada red.', s.show_button_counters)}
 						<div class="s2swp-field">
 							<div><label>Mínimo para mostrar contador</label><small>Oculta los números hasta superar este umbral.</small></div>
@@ -487,6 +492,11 @@
 						<div class="s2swp-field s2swp-field-stack">
 							<label>Bitly Access Token (cifrado AES-256)</label>
 							<input type="password" class="s2swp-input" data-bind="bitly_token" value="${esc(s.bitly_token || '')}" placeholder="Opcional" autocomplete="off" />
+						</div>
+						<div class="s2swp-field s2swp-field-stack">
+							<label>Selector CSS de zona para Imprimir / Exportar PDF (opcional)</label>
+							<input type="text" class="s2swp-input" data-bind="print_selector" value="${esc(s.print_selector || '')}" placeholder="Automático (.entry-content / article)" />
+							<small>Imprime y exporta a PDF únicamente el artículo/contenido, omitiendo cabeceras, menús, barras laterales y footer.</small>
 						</div>
 						<hr style="margin:18px 0;border:0;border-top:1px solid #f1f5f9;" />
 						<h2>Shortcodes disponibles</h2>

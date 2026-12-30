@@ -2,7 +2,7 @@
 
 Plugin autónomo, ultraligero, modular (OOP PSR-4) y **100% cookieless** para WordPress diseñado para compartir contenido en más de 40 redes sociales, mostrar contadores híbridos, capturar leads, generar citas compartibles y medir resultados con analítica interna privada optimizada para Core Web Vitals.
 
-- **Versión:** `1.0.0`
+- **Versión:** `1.0.1`
 - **Requisitos:** WordPress 6.2+ | PHP 8.1+
 - **Autor:** Abel Daza
 - **Soporte:** [WhatsApp +51 994447715](https://wa.me/51994447715)
@@ -24,7 +24,7 @@ Plugin autónomo, ultraligero, modular (OOP PSR-4) y **100% cookieless** para Wo
 ## Funcionalidades Incluidas
 
 ### 1. 40+ Redes Sociales y Acciones
-Facebook, X (Twitter), WhatsApp, Telegram, LinkedIn, Pinterest, Reddit, Threads, Bluesky, Mastodon, Messenger, Pocket, Tumblr, Email, Copiar Enlace (con toast), Imprimir, SMS, Gmail, Outlook, Yahoo Mail, Flipboard, Buffer, Hacker News, Mix, Evernote, Xing, VK, LINE, Viber, Skype, Weibo, Blogger, WordPress, Digg, Instapaper, Trello, MS Teams, Slack, Substack, Signal, Nextdoor y Web Share API nativa.
+Facebook, X (Twitter), WhatsApp, Telegram, LinkedIn, Pinterest, Reddit, Threads, Bluesky, Mastodon, Messenger, Pocket, Tumblr, Email, Copiar Enlace (con toast), Imprimir (solo zona de contenido), Exportar PDF (solo zona de contenido), SMS, Gmail, Outlook, Yahoo Mail, Flipboard, Buffer, Hacker News, Mix, Evernote, Xing, VK, LINE, Viber, Skype, Weibo, Blogger, WordPress, Digg, Instapaper, Trello, MS Teams, Slack, Substack, Signal, Nextdoor y Web Share API nativa.
 - Reordenamiento **Drag & Drop** en el panel.
 - Botón **"Más redes"** en modo modal o despliegue inline.
 
@@ -68,7 +68,7 @@ Facebook, X (Twitter), WhatsApp, Telegram, LinkedIn, Pinterest, Reddit, Threads,
 
 ## Instalación
 
-1. Descarga `share2socialwp-1.0.0.zip` desde la sección de [Releases](https://github.com/AbelDM/Share2SocialWP/releases).
+1. Descarga `share2socialwp-1.0.1.zip` desde la sección de [Releases](https://github.com/AbelDM/Share2SocialWP/releases).
 2. En tu panel de WordPress ve a **Plugins → Añadir nuevo → Subir plugin**.
 3. Selecciona el archivo `.zip`, instala y activa **Share2SocialWP**.
 4. Configura tus redes, estilos y ubicaciones desde el menú **Share2SocialWP**.

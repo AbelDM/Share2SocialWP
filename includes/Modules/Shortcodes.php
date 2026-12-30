@@ -44,15 +44,16 @@ final class Shortcodes {
 	public function render_share_shortcode( array|string $atts = array() ): string {
 		$atts = shortcode_atts(
 			array(
-				'networks' => '',
-				'style'    => '',
-				'size'     => '',
-				'counters' => '',
-				'align'    => '',
-				'url'      => '',
-				'text'     => '',
-				'labels'   => '',
-				'more'     => '',
+				'networks'    => '',
+				'style'       => '',
+				'size'        => '',
+				'counters'    => '',
+				'align'       => '',
+				'url'         => '',
+				'text'        => '',
+				'labels'      => '',
+				'more'        => '',
+				'total_label' => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'share2socialwp'
@@ -97,6 +98,10 @@ final class Shortcodes {
 
 		if ( '' !== $atts['more'] ) {
 			$args['more_button'] = filter_var( $atts['more'], FILTER_VALIDATE_BOOLEAN );
+		}
+
+		if ( '' !== trim( (string) $atts['total_label'] ) ) {
+			$args['total_label'] = sanitize_text_field( (string) $atts['total_label'] );
 		}
 
 		return ShareButtons::render( $args );

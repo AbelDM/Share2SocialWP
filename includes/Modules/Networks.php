@@ -170,6 +170,14 @@ final class Networks {
 				'is_action' => true,
 				'svg'       => '<path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>',
 			),
+			'pdf'        => array(
+				'slug'      => 'pdf',
+				'label'     => __( 'Exportar PDF', 'share2socialwp' ),
+				'color'     => '#DC2626',
+				'share_url' => '#s2swp-pdf',
+				'is_action' => true,
+				'svg'       => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zM8.5 13h1.75c.97 0 1.75.78 1.75 1.75S11.22 16.5 10.25 16.5H9.5V18H8.5v-5zm1 2.5h.75a.75.75 0 0 0 0-1.5H9.5v1.5zm3.25-2.5h1.5c1.1 0 2 .9 2 2v1c0 1.1-.9 2-2 2h-1.5v-5zm1 4h.5a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1h-.5v3z"/>',
+			),
 			'sms'        => array(
 				'slug'      => 'sms',
 				'label'     => 'SMS',
@@ -454,6 +462,10 @@ final class Networks {
 
 		if ( 'print' === $slug ) {
 			return '#s2swp-print';
+		}
+
+		if ( 'pdf' === $slug ) {
+			return '#s2swp-pdf';
 		}
 
 		$via_handle = (string) Options::get( 'twitter_handle', '' );

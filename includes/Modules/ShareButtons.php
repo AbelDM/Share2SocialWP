@@ -226,6 +226,7 @@ final class ShareButtons {
 			|| $more_enabled
 			|| in_array( 'copy', $networks, true )
 			|| in_array( 'print', $networks, true )
+			|| in_array( 'pdf', $networks, true )
 			|| in_array( 'web_share', $networks, true )
 			|| ! empty( $options['analytics_enabled'] );
 		Assets::request( $instance_needs_js );
@@ -276,10 +277,14 @@ final class ShareButtons {
 
 		// Total counter badge.
 		if ( $show_total && $counts['total'] >= $min_count ) {
+			$total_label = isset( $args['total_label'] ) && '' !== trim( (string) $args['total_label'] )
+				? sanitize_text_field( (string) $args['total_label'] )
+				: (string) ( $options['total_counter_label'] ?? 'COMPARTIR EN' );
+
 			$html .= '<div class="s2swp-total" aria-live="polite">';
 			$html .= '<span class="s2swp-total-num" data-s2swp-total="' . esc_attr( (string) $context['post_id'] ) . '">'
 				. esc_html( Counters::format_count( $counts['total'] ) ) . '</span>';
-			$html .= '<span class="s2swp-total-label">' . esc_html__( 'Shares', 'share2socialwp' ) . '</span>';
+			$html .= '<span class="s2swp-total-label">' . esc_html( $total_label ) . '</span>';
 			$html .= '</div>';
 		}
 
