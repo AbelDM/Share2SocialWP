@@ -232,6 +232,20 @@
 		const prevRoot = document.getElementById('s2swp-print-root');
 		if (prevRoot) prevRoot.remove();
 
+		// Ensure @media print isolation rules exist even if CSS cache is stale.
+		if (!document.getElementById('s2swp-print-inline-css')) {
+			const styleEl = document.createElement('style');
+			styleEl.id = 's2swp-print-inline-css';
+			styleEl.textContent =
+				'.s2swp-print-root{display:none}' +
+				'@media print{@page{margin:16mm 14mm}body.s2swp-printing-mode>*:not(#s2swp-print-root){display:none!important}' +
+				'body.s2swp-printing-mode>#s2swp-print-root{display:block!important;color:#0f172a!important;background:#fff!important;line-height:1.65;font-size:11.5pt}' +
+				'#s2swp-print-root img,#s2swp-print-root figure{max-width:100%!important;height:auto!important;page-break-inside:avoid}' +
+				'#s2swp-print-root .s2swp-print-title{font-size:20pt;margin:0 0 12pt;padding-bottom:8pt;border-bottom:1px solid #cbd5e1}' +
+				'#s2swp-print-root .s2swp-print-footer{margin-top:20pt;padding-top:8pt;border-top:1px solid #cbd5e1;font-size:9pt;color:#475569}}';
+			document.head.appendChild(styleEl);
+		}
+
 		const printRoot = document.createElement('div');
 		printRoot.id = 's2swp-print-root';
 		printRoot.className = 's2swp-print-root';
@@ -268,12 +282,24 @@
 		// Trigger synchronously inside user click gesture so browsers never block it.
 		window.print();
 
-		// Fallback cleanup in case afterprint does not fire on some mobile browsers.
-		setTimeout(cleanup, 3000);
+		// Long safety fallback cleanup if afterprint never fires on a mobile browser.
+		setTimeout(cleanup, 60000);
 	};
 
 	/**
-	 * Delegated click handler for all share buttons, Copy Link, Print, PDF, More & Web Share API.
+	 * Resolve network slug from data attribute or CSS class fallback.
+	 * @param {Element} btn
+	 * @returns {string}
+	 */
+	const resolveNetworkSlug = (btn) => {
+		if (btn.dataset && btn.dataset.s2swpNetwork) return btn.dataset.s2swpNetwork;
+		const match = (btn.className || '').match(/\bs2swp-net-([a-z0-9_-]+)/i);
+		return match ? match[1].toLowerCase() : '';
+	};
+
+	/**
+	 * Delegated click handler in CAPTURE phase so theme/builder stopPropagation()
+	 * or smooth-scroll listeners can never hijack Share2SocialWP actions.
 	 */
 	document.addEventListener('click', async (event) => {
 		const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
@@ -365,17 +391,19 @@
 		}
 
 		// 6. Standard & Action Share Buttons.
-		const btn = target.closest('[data-s2swp-network]');
+		const btn = target.closest('[data-s2swp-network], .s2swp-net-copy, .s2swp-net-print, .s2swp-net-pdf');
 		if (!btn) return;
 
-		const network = btn.dataset.s2swpNetwork;
-		const bar = btn.closest('[data-position]');
-		const postId = bar ? bar.dataset.postId : '0';
-		const url = (bar && bar.dataset.url) || window.location.href;
+		const network = resolveNetworkSlug(btn);
+		if (!network) return;
+		const bar = btn.closest('[data-position], .s2swp-bar');
+		const postId = (bar && bar.dataset.postId) || '0';
+		const url = (btn.dataset && btn.dataset.s2swpUrl) || (bar && bar.dataset.url) || window.location.href;
 		const position = (bar && bar.dataset.position) || 'inline';
 
 		if (network === 'copy') {
 			event.preventDefault();
+			event.stopPropagation();
 			const copyTarget = url || btn.getAttribute('href') || window.location.href;
 			const ok = await copyText(copyTarget);
 			showToast(ok ? (cfg.i18n?.copied || 'Enlace copiado al portapapeles') : (cfg.i18n?.copyError || 'No se pudo copiar'));
@@ -385,6 +413,7 @@
 
 		if (network === 'print' || network === 'pdf') {
 			event.preventDefault();
+			event.stopPropagation();
 			trackShare({ postId, url, network, position });
 			printArticleZone(network, bar);
 			return;
@@ -399,7 +428,7 @@
 				event.preventDefault();
 			}
 		}
-	});
+	}, true);
 
 	// Close modals on Escape key.
 	document.addEventListener('keydown', (event) => {

@@ -364,21 +364,32 @@ final class ShareButtons {
 			return '';
 		}
 
-		$share_url = Networks::build_share_url( $slug, $context );
-		$brand_hex = ! empty( $network_colors[ $slug ] ) ? $network_colors[ $slug ] : (string) $network['color'];
-		$is_action = ! empty( $network['is_action'] );
-		$label     = (string) $network['label'];
+		$share_url   = Networks::build_share_url( $slug, $context );
+		$brand_hex   = ! empty( $network_colors[ $slug ] ) ? $network_colors[ $slug ] : (string) $network['color'];
+		$is_action   = ! empty( $network['is_action'] );
+		$is_js_btn   = in_array( $slug, array( 'copy', 'print', 'pdf', 'web_share' ), true );
+		$label       = (string) $network['label'];
 
-		$target_attr = ( ! $is_action ) ? ' target="_blank"' : '';
-		$rel_attr    = ( ! $is_action ) ? ' rel="' . esc_attr( Security::get_external_rel() ) . '"' : '';
+		if ( $is_js_btn ) {
+			$btn  = '<button type="button" class="s2swp-btn s2swp-net-' . esc_attr( $slug ) . '"';
+			$btn .= ' data-s2swp-network="' . esc_attr( $slug ) . '"';
+			$btn .= ' data-s2swp-url="' . esc_url( (string) ( $context['url'] ?? '' ) ) . '"';
+			$btn .= ' data-s2swp-action="1"';
+			$btn .= ' style="--s2swp-brand:' . esc_attr( $brand_hex ) . '"';
+			$btn .= ' aria-label="' . esc_attr( $label ) . '">';
+		} else {
+			$target_attr = ( ! $is_action ) ? ' target="_blank"' : '';
+			$rel_attr    = ( ! $is_action ) ? ' rel="' . esc_attr( Security::get_external_rel() ) . '"' : '';
 
-		$btn  = '<a class="s2swp-btn s2swp-net-' . esc_attr( $slug ) . '"';
-		$btn .= ' href="' . esc_url( $share_url ) . '"';
-		$btn .= $target_attr . $rel_attr;
-		$btn .= ' data-s2swp-network="' . esc_attr( $slug ) . '"';
-		$btn .= ' data-s2swp-action="' . ( $is_action ? '1' : '0' ) . '"';
-		$btn .= ' style="--s2swp-brand:' . esc_attr( $brand_hex ) . '"';
-		$btn .= ' aria-label="' . esc_attr( sprintf( /* translators: %s: Social network name */ __( 'Compartir en %s', 'share2socialwp' ), $label ) ) . '">';
+			$btn  = '<a class="s2swp-btn s2swp-net-' . esc_attr( $slug ) . '"';
+			$btn .= ' href="' . esc_url( $share_url ) . '"';
+			$btn .= $target_attr . $rel_attr;
+			$btn .= ' data-s2swp-network="' . esc_attr( $slug ) . '"';
+			$btn .= ' data-s2swp-action="' . ( $is_action ? '1' : '0' ) . '"';
+			$btn .= ' style="--s2swp-brand:' . esc_attr( $brand_hex ) . '"';
+			$btn .= ' aria-label="' . esc_attr( sprintf( /* translators: %s: Social network name */ __( 'Compartir en %s', 'share2socialwp' ), $label ) ) . '">';
+		}
+
 		$btn .= '<span class="s2swp-btn-icon">' . Networks::get_svg( $slug ) . '</span>';
 
 		if ( $show_labels ) {
@@ -390,7 +401,7 @@ final class ShareButtons {
 				. esc_html( Counters::format_count( $count ) ) . '</span>';
 		}
 
-		$btn .= '</a>';
+		$btn .= $is_js_btn ? '</button>' : '</a>';
 
 		return $btn;
 	}

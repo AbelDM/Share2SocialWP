@@ -3,7 +3,7 @@
  * Plugin Name:       Share2SocialWP
  * Plugin URI:        https://wa.me/51994447715
  * Description:       Plugin autónomo, ultraligero y cookieless de botones de compartir en redes sociales, contadores híbridos, herramientas de conversión y analítica privada para WordPress.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            Abel Daza
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'S2SWP_VERSION', '1.0.2' );
+define( 'S2SWP_VERSION', '1.0.3' );
 define( 'S2SWP_DB_VERSION', '1.0.0' );
 define( 'S2SWP_PLUGIN_SLUG', 'share2socialwp' );
 define( 'S2SWP_OPTION_KEY', 's2swp_settings' );
